@@ -124,4 +124,4 @@ where:
 * `rooms` - array of structs (not list and not array of pointers). Index of the room in the array corresponds to index in adjacency matrix.
 * `farm_start` - index from array of structs of starting room
 * `farm_end` - index from array of structs of ending room
-* `matrix` - double array of shape (nb_ants, nb_ants)
+* `matrix` - double array of indexes rooms, shape (nb_ants, nb_ants)
