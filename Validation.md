@@ -79,16 +79,7 @@ dining_room-living_room
 
 ## Architecture
 
-### Libgraph
-```
-typedef enum
-{
-	false,
-	true
-}	t_bool;
-```
-
-### Libfarm
+### `farms.h`
 
 Structure for room:
 ```
@@ -124,7 +115,7 @@ typedef struct		s_farm
     t_room              *rooms;
     size_t              farm_start;
     size_t              farm_end;
-    //adjacency matrix
+    int                 **matrix;
 }                       t_farm;
 ```
 where:
@@ -133,3 +124,4 @@ where:
 * `rooms` - array of structs (not list and not array of pointers). Index of the room in the array corresponds to index in adjacency matrix.
 * `farm_start` - index from array of structs of starting room
 * `farm_end` - index from array of structs of ending room
+* `matrix` - double array of shape (nb_ants, nb_ants)
