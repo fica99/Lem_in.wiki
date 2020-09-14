@@ -119,8 +119,8 @@ Structure for ants farm representation:
 ```
 typedef struct		s_farm
 {
-    int                 nb_ants;
-    int                 nb_rooms;
+    size_t              nb_ants;
+    size_t              nb_rooms;
     t_room              *rooms;
     size_t              farm_start;
     size_t              farm_end;
