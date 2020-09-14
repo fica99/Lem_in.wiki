@@ -2,8 +2,10 @@ Welcome to the Lem_in wiki!
 
 # Lem_in Documentation
 
-## 1. [Validation](Validation)
+## 1. [Architecture](Architecture)
 
-## 2. [Algorithm](Algorithm)
+## 2. [Validation](Validation)
 
-## 3. [Visualization](Visualization)
+## 3. [Algorithm](Algorithm)
+
+## 4. [Visualization](Visualization)
