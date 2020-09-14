@@ -76,3 +76,59 @@ dining_room-living_room
 // a few other links
 dining_room-living_room
 ```
+
+## Architecture
+
+### Libgraph
+```
+typedef enum
+{
+	false,
+	true
+}	t_bool;
+```
+
+### Libfarm
+
+Structure for room:
+```
+typedef struct     s_room
+{
+       char        *name;
+       int         x;
+       int         y;
+       t_type_room type;
+       size_t      nb_ants;
+}                  t_room;   
+```
+where:
+* `name` - name of room
+* `x` and `y` are coordinates
+* `nb_ants` - number of ants in room
+* `type` representation is:
+```
+typedef enum
+{
+	start,
+	middle,
+        end
+}	t_type_room;
+```
+
+Structure for ants farm representation:
+```
+typedef struct		s_farm
+{
+    int                 nb_ants;
+    int                 nb_rooms;
+    t_room              *rooms;
+    size_t              farm_start;
+    size_t              farm_end;
+}                       t_farm;
+```
+where:
+* `nb_ants` - number of ants in farm
+* `nb_rooms` - number of rooms in farm
+* `rooms` - array of structs (not list and not array of pointers). Index of the room in the array corresponds to index in adjacency matrix.
+* `farm_start` - index from array of structs of starting room
+* `farm_end` - index from array of structs of ending room
