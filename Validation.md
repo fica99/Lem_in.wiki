@@ -124,6 +124,7 @@ typedef struct		s_farm
     t_room              *rooms;
     size_t              farm_start;
     size_t              farm_end;
+    //adjacency matrix
 }                       t_farm;
 ```
 where:
