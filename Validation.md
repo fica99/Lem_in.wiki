@@ -62,14 +62,7 @@ Requirements for map:
 4. Map must have ****no rooms with the same coordinates****.
 5. Map must have ****one or more links****.
 6. Each link must have ****valid names of the start and the end rooms****.
-7. Map must have ****no duplicates of links****. There are no links that connect the same points.
 
-Seventh requirement means that map file cannot have the following lines:
-```
-dining_room-living_room
-// a few other links
-living_room-dining_room
-```
 Also these lines are not possible in map file too:
 ```
 dining_room-living_room
