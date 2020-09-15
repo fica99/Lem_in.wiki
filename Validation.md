@@ -89,13 +89,11 @@ typedef struct     s_room
        int         x;
        int         y;
        t_type_room type;
-       size_t      nb_ants;
 }                  t_room;   
 ```
 where:
 * `name` - name of room
 * `x` and `y` are coordinates
-* `nb_ants` - number of ants in room
 * `type` representation is:
 ```
 typedef enum
@@ -125,3 +123,15 @@ where:
 * `farm_start` - index from array of structs of starting room
 * `farm_end` - index from array of structs of ending room
 * `matrix` - double array of indexes rooms, shape (nb_ants, nb_ants)
+
+Example for matrix of shape 3x3
+```
+[[0, 1, 1]
+[1, 0, 1] 
+[1, 1, 0]]
+```
+This graph looks like:
+
+![Example for matrix of shape 3x3](https://graphonline.ru/tmp/saved/zk/zknftTQQXZVCkETX.png)
+
+Indexes of array correspondence to array of matrix.
