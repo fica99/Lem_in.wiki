@@ -4,19 +4,12 @@ Example:
 ```
 |--lib
 |  |
-|  |--Bar
+|  |--libft
 |  |  |- Makefile
 |  |  |--includes
-|  |     |- Bar.h
+|  |     |- libft.h
 |  |  |--src
-|  |     |- Bar.c
-|  |
-|  |--Foo
-|  |  |- Makefile
-|  |  |--includes
-|  |     |- Foo.h
-|  |  |--src
-|  |     |- Foo.c
+|  |     |- ft_putstr.c
 |  |
 |
 |- Makefile
