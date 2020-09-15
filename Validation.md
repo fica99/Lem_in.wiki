@@ -134,4 +134,4 @@ This graph looks like:
 
 ![Example for matrix of shape 3x3](https://graphonline.ru/tmp/saved/zk/zknftTQQXZVCkETX.png)
 
-Indexes of array correspondence to array of matrix.
+Indexes of rooms correspondence to array of matrix.
