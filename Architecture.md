@@ -10,14 +10,13 @@ Example:
 |  |     |- libft.h
 |  |  |--src
 |  |     |- ft_putstr.c
-|  |
 |
 |- Makefile
 |--includes
-|     |- lem_in.h
-|     |- farm.h
+|  |- lem_in.h
+|  |- farm.h
 |--src
-|     |- main.c
+|  |- main.c
 |
 ```
 The lib directory contains libraries that are included in the project.
