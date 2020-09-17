@@ -113,8 +113,8 @@ Structure for ants farm representation:
 ```
 typedef struct		s_graph
 {
-    size_t              nb_ants;
     size_t              nb_nodes;
+    size_t              nb_ribs;
     t_node              *nodes;
     size_t              graph_start;
     size_t              graph_end;
