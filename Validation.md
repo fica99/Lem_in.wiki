@@ -85,7 +85,7 @@ typedef struct     s_node
        int         nb_in;
        int         nb_out;
        t_bool      is_marked;
-}                  t_room;   
+}                  t_node;   
 ```
 where:
 * `name` - name of room
