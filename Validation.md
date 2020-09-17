@@ -72,21 +72,33 @@ dining_room-living_room
 
 ## Architecture
 
-### `farms.h`
+### `graph.h`
 
-Structure for room:
+Structure for node:
 ```
-typedef struct     s_room
+typedef struct     s_node
 {
        char        *name;
        int         x;
        int         y;
-       t_type_room type;
+       t_node_type type;
+       int         nb_in;
+       int         nb_out;
+       t_bool      is_marked;
 }                  t_room;   
 ```
 where:
 * `name` - name of room
 * `x` and `y` are coordinates
+* `nb_in` and `nb_out` - the number of incoming and outgoing connections, respectively
+* `is_marked` representation is:
+```
+typedef enum
+{
+        false = 0,
+	true = 1,
+}	t_bool;
+```
 * `type` representation is:
 ```
 typedef enum
@@ -94,37 +106,42 @@ typedef enum
 	start,
 	middle,
         end
-}	t_type_room;
+}	t_node_type;
 ```
 
 Structure for ants farm representation:
 ```
-typedef struct		s_farm
+typedef struct		s_graph
 {
     size_t              nb_ants;
-    size_t              nb_rooms;
-    t_room              *rooms;
-    size_t              farm_start;
-    size_t              farm_end;
+    size_t              nb_nodes;
+    t_node              *nodes;
+    size_t              graph_start;
+    size_t              graph_end;
     int                 **matrix;
 }                       t_farm;
 ```
 where:
 * `nb_ants` - number of ants in farm
-* `nb_rooms` - number of rooms in farm
-* `rooms` - array of structs (not list and not array of pointers). Index of the room in the array corresponds to index in adjacency matrix.
-* `farm_start` - index from array of structs of starting room
-* `farm_end` - index from array of structs of ending room
-* `matrix` - double array of indexes rooms, shape (nb_rooms, nb_rooms)
+* `nb_nodes` - number of rooms in farm
+* `nodes` - array of structs (not list and not array of pointers). Index of the room in the array corresponds to index in adjacency matrix.
+* `graph_start` - index from array of structs of starting room
+* `graph_end` - index from array of structs of ending room
+* `matrix` - double array of indexes rooms, shape (nb_nodes, nb_nodes)
 
-Example for matrix of shape 3x3
+Example for matrix of shape 8x8
 ```
-[[0, 1, 1]
-[1, 0, 1] 
-[1, 1, 0]]
+[[0, 1, 0, 1, 0, 0, 0, 0] 
+[1, 0, 0, 1, 1, 0, 0, 0] 
+[0, 0, 0, 1, 0, 0, 1, 0] 
+[1, 1, 1, 0, 0, 1, 0, 0] 
+[0, 1, 0, 0, 0, 1, 0, 1] 
+[0, 0, 0, 1, 1, 0, 1, 1] 
+[0, 0, 1, 0, 0, 1, 0, 1]
+[0, 0, 0, 0, 1, 1, 1, 0]]
 ```
 This graph looks like:
 
-![Example for matrix of shape 3x3](https://graphonline.ru/tmp/saved/zk/zknftTQQXZVCkETX.png)
+![Example for matrix of shape 3x3](https://graphonline.ru/tmp/saved/cF/cFbWgPMLnDXQKcYl.png)
 
 Indexes of rooms correspondence to array of matrix.
