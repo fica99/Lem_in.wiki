@@ -119,7 +119,7 @@ typedef struct		s_graph
     size_t              graph_start;
     size_t              graph_end;
     int                 **matrix;
-}                       t_farm;
+}                       t_graph;
 ```
 where:
 * `nb_ants` - number of ants in farm
