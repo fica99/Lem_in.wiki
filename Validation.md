@@ -76,50 +76,41 @@ dining_room-living_room
 
 Structure for node:
 ```
-typedef struct     s_node
+typedef struct	        s_node
 {
-       char        *name;
-       int         x;
-       int         y;
-       t_node_type type;
-       int         nb_in;
-       int         nb_out;
-       t_bool      is_marked;
-}                  t_node;   
+	char		*name;
+	int		x;
+	int		y;
+	t_node_type	type;
+	size_t		nb_in;
+        size_t		nb_out;
+}			t_node; 
 ```
 where:
 * `name` - name of room
 * `x` and `y` are coordinates
 * `nb_in` and `nb_out` - the number of incoming and outgoing connections, respectively
-* `is_marked` representation is:
-```
-typedef enum
-{
-        false = 0,
-	true = 1,
-}	t_bool;
-```
 * `type` representation is:
 ```
 typedef enum
 {
-	start,
-	middle,
-        end
-}	t_node_type;
+	Start,
+	Middle,
+	End
+}			t_node_type;
 ```
 
 Structure for ants farm representation:
 ```
-typedef struct		s_graph
+typedef struct	        s_graph
 {
-    size_t              nb_nodes;
-    size_t              nb_ribs;
-    t_node              *nodes;
-    size_t              graph_start;
-    size_t              graph_end;
-    int                 **matrix;
-}                       t_graph;
+	size_t		nb_nodes;
+	size_t		nb_ribs;
+	t_node		*nodes;
+	size_t		graph_start;
+	size_t		graph_end;
+	char		**matrix;
+}			t_graph;
 ```
 where:
 * `nb_ants` - number of ants in farm
@@ -142,6 +133,6 @@ Example for matrix of shape 8x8
 ```
 This graph looks like:
 
-![Example for matrix of shape 3x3](https://graphonline.ru/tmp/saved/cF/cFbWgPMLnDXQKcYl.png)
+![Example for matrix of shape 8x8](https://graphonline.ru/tmp/saved/cF/cFbWgPMLnDXQKcYl.png)
 
 Indexes of rooms correspondence to array of matrix.
