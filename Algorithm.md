@@ -82,6 +82,6 @@ typedef struct	s_path
 }		t_path;
 ```
 where:
-`nodes` - array of indexes nodes
-`nb_ants` - number of ants on the path
-`nb_nodes` - number of nodes in path
+* `nodes` - array of indexes nodes
+* `nb_ants` - number of ants on the path
+* `nb_nodes` - number of nodes in path
