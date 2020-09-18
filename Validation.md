@@ -84,12 +84,14 @@ typedef struct	        s_node
 	t_node_type	type;
 	size_t		nb_in;
         size_t		nb_out;
+        int             ant_nb;
 }			t_node; 
 ```
 where:
 * `name` - name of room
 * `x` and `y` are coordinates
 * `nb_in` and `nb_out` - the number of incoming and outgoing connections, respectively
+* `ant_nb` - ant number in this node
 * `type` representation is:
 ```
 typedef enum
