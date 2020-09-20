@@ -70,28 +70,24 @@ dining_room-living_room
 dining_room-living_room
 ```
 
-## Architecture
+## Graph representation
 
 ### `graph.h`
 
 Structure for node:
 ```
-typedef struct	        s_node
+typedef struct		s_node
 {
 	char		*name;
 	int		x;
 	int		y;
 	t_node_type	type;
-	size_t		nb_in;
-        size_t		nb_out;
-        int             ant_nb;
-}			t_node; 
+	t_edge		*edges;
+}			t_node;
 ```
 where:
 * `name` - name of room
 * `x` and `y` are coordinates
-* `nb_in` and `nb_out` - the number of incoming and outgoing connections, respectively
-* `ant_nb` - ant number in this node
 * `type` representation is:
 ```
 typedef enum
@@ -99,41 +95,33 @@ typedef enum
 	Start,
 	Middle,
 	End
-}			t_node_type;
+}	t_node_type;
+```
+* `edges` is list of edges that starts from this node, it representation is:
+```
+typedef	struct		s_edge
+{
+	size_t		from;
+	size_t		to;
+	int		weight;
+	struct s_edge	*next;
+}			t_edge;
 ```
 
-Structure for ants farm representation:
+Structure for graph representation:
 ```
-typedef struct	        s_graph
+typedef struct		s_graph
 {
 	size_t		nb_nodes;
-	t_node		*nodes;
+	size_t		malloc_len;
+	t_node		**nodes;
 	size_t		graph_start;
 	size_t		graph_end;
-	char		**matrix;
 }			t_graph;
 ```
 where:
-* `nb_ants` - number of ants in farm
-* `nb_nodes` - number of rooms in farm
-* `nodes` - array of structs (not list and not array of pointers). Index of the room in the array corresponds to index in adjacency matrix.
-* `graph_start` - index from array of structs of starting room
-* `graph_end` - index from array of structs of ending room
-* `matrix` - double array of indexes rooms, shape (nb_nodes, nb_nodes)
-
-Example for matrix of shape 8x8
-```
-[[0, 1, 0, 1, 0, 0, 0, 0] 
-[1, 0, 0, 1, 1, 0, 0, 0] 
-[0, 0, 0, 1, 0, 0, 1, 0] 
-[1, 1, 1, 0, 0, 1, 0, 0] 
-[0, 1, 0, 0, 0, 1, 0, 1] 
-[0, 0, 0, 1, 1, 0, 1, 1] 
-[0, 0, 1, 0, 0, 1, 0, 1]
-[0, 0, 0, 0, 1, 1, 1, 0]]
-```
-This graph looks like:
-
-![Example for matrix of shape 8x8](https://graphonline.ru/tmp/saved/cF/cFbWgPMLnDXQKcYl.png)
-
-Indexes of rooms correspondence to array of matrix.
+* `nb_nodes` - number of nodes in graph
+* `nodes` - array of pointers to nodes. Index of the room in the array corresponds to index `from` and `to`.
+* `graph_start` - index from array of pointers of starting room
+* `graph_end` - index from array of pointers of ending room
+* `malloc_len` - malloc length for array of pointers
