@@ -113,7 +113,7 @@ Structure for graph representation:
 typedef struct		s_graph
 {
 	size_t		nb_nodes;
-	size_t		malloc_len;
+	size_t		malloc_nodes;
 	t_node		**nodes;
 	size_t		graph_start;
 	size_t		graph_end;
@@ -124,4 +124,4 @@ where:
 * `nodes` - array of pointers to nodes. Index of the room in the array corresponds to index `from` and `to`.
 * `graph_start` - index from array of pointers of starting room
 * `graph_end` - index from array of pointers of ending room
-* `malloc_len` - malloc length for array of pointers
+* `malloc_nodes` - array capacity in number of nodes
