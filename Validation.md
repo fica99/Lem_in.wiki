@@ -81,23 +81,17 @@ typedef struct		s_node
 	char		*name;
 	int		x;
 	int		y;
-	t_node_type	type;
-	t_edge		*edges;
+	t_edge		*edges_in;
+	t_edge		*edges_out;
 }			t_node;
 ```
 where:
 * `name` - name of room
 * `x` and `y` are coordinates
-* `type` representation is:
-```
-typedef enum
-{
-	Start,
-	Middle,
-	End
-}	t_node_type;
-```
-* `edges` is list of edges that starts from this node, it representation is:
+* `edges_in` is list of edges that ends in this node 
+* `edges_out` is list of edges that starts from this node 
+
+t_edge representation is:
 ```
 typedef	struct		s_edge
 {
@@ -113,7 +107,6 @@ Structure for graph representation:
 typedef struct		s_graph
 {
 	size_t		nb_nodes;
-	size_t		malloc_nodes;
 	t_node		**nodes;
 	size_t		graph_start;
 	size_t		graph_end;
@@ -124,4 +117,3 @@ where:
 * `nodes` - array of pointers to nodes. Index of the room in the array corresponds to index `from` and `to`.
 * `graph_start` - index from array of pointers of starting room
 * `graph_end` - index from array of pointers of ending room
-* `malloc_nodes` - array capacity in number of nodes
