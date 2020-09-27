@@ -1,74 +1,77 @@
 # Validation
 
-## Parse map file and validate received data
+## Errors management
 
-* No arguments to program.
-* Program must read standard input.
-* Program will receive the data describing the ant farm from the standard input in the following format:
+There are two structures of the error message.
+
 ```
-number_of_ants
-the_rooms
-the_links
+./lem-in: [message]
 ```
 
-* There are two parts:
-  * The rooms, which are defined by: __name coord_x coord_y__
-  * The links, which are defined by: __name1-name2__
-  * All of it is broken by comments, which start with #
+Or
 
-
-* The ant farm is defined by the following links:
 ```
+./lem-in: [message]: [argument or line from the map input]
+```
+
+There can be from 1 to n error messages:
+1. Main error statement
+2. 2 - n: Main error explanation
+3. n + 1: 'ERROR'
+
+All the errors are output to the STDERR_FILENO stream
+
+## Reading from standard input
+
+Lem-in accepts two variants:
+
+* Reading from the redirected to standard input file by "< [file_name]"
+```
+> ./lem-in < subject.map
+3
 ##start
-1 23 3
-2 16 7
-#comment
-3 16 3
-4 16 5
-5 9 3
-6 1 5
-7 4 8
+0 1 0
 ##end
-0 9 5
-0-4
-0-6
-1-3
-4-3
-5-2
-3-5
-#another comment
-4-2
-2-1
-7-6
-7-2
-7-4
-6-5
-#another comment
+1 5 0
+2 9 0
+3 13 0
+0-2
+2-3
+3-1
 ```
 
-* The room names won’t necessarily be numbers, and they won’t necessarily be in the right and continuous order (we will find rooms
-with names such as zdfg, qwerty, etc...). But most importantly, a room will never start with the character L or the character #. The rooms coordinates will always be integers.
-
-* Lines that start with ## are commands modifying the properties of the line that
-comes right after. For example, ****##start**** signals the ant farm’s entrance and ****##end**** its exit. Any unknown command will be ignored.
-
-* Any non compliant or empty lines will automatically stop the ant farm’s reading
-as well as the orderly processing of the acquired data. If there isn’t enough data to process normally you must display ERROR and description.
-
-Requirements for map:
-1. Map must have a ****valid number of ants****: `1 <= number of ants <= INT_MAX`.
-2. Map must have the ****start and the end rooms****.
-3. Map must have ****no rooms with the same names****. Each room name must be unique.
-4. Map must have ****no rooms with the same coordinates****.
-5. Map must have ****one or more links****.
-6. Each link must have ****valid names of the start and the end rooms****.
-
-Also these lines are not possible in map file too:
+* Reading from the standard input printed by user until terminal gets EOF (ctrl-D)
 ```
-dining_room-living_room
-// a few other links
-dining_room-living_room
+> ./lem-in
+3
+##start
+0 1 0
+##end
+1 5 0
+2 9 0
+3 13 0
+0-2
+2-3
+3-1
+ctrl-D
 ```
+In both variants there will be lem-in answer to standard output:
+```
+L1-2
+L1-3 L2-2
+L1-1 L2-3 L3-2
+L2-1 L3-3
+L3-1
+```
+
+The program reads to one buffer, the buffer size is defined in validator.h file.
+
+* If program can not red from the standard input, there is an error.
+* If program does not get any values, there is an error.
+
+## Validation process
+
+
 
 ## Graph representation
 
