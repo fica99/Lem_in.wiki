@@ -66,12 +66,22 @@ L3-1
 
 The program reads to one buffer, the buffer size is defined in validator.h file.
 
-* If program can not red from the standard input, there is an error.
+* If program can not read from the standard input, there is an error.
 * If program does not get any values, there is an error.
 
 ## Validation process
 
+Not NULL buffer goes through 2 filters and if there is an invalid expression for this filter found, program stops further work:
+1. Errors possible: empty line in the middle of the map, after two "##" in the beginning of the line there are not "start" or "end" values, no line starts with 'L', the first line includes one number (only digits found), the first line starts with '-' or '+' or digit, no line starts with space(s), no line except of comment line (starts with one '#') finishes with space(s)
+2. Errors possible:
+ * Ant number block: there are not enough ants - 0 or negative number, or there are too many ants - more that INT_MAX;
+ * Rooms block: invalid room name (name consists of any printable characters except of space or 'L' or '#' in the beginning of the name and '-' in the middle of the name, name length is less or equal 256 characters), invalid coordinates (should be positive and less than INT_MAX), room name and coordinates can be separated by any space number;
+ * Links block: invalid link (room names are separated only by one '-'), there are only links stated in the block, no further rooms with coordinates
+ * Overall: redefinition of information (same room names - different coordinates, same coordinates for different room names, links that have been already stated), not enough information for the start.
 
+While second filtering all the values are saved in local parameters and if the filter is valid - saved in the structure for the further work.
+
+After save to the structure all the values are double-checked if there is enough information for the algorithm start.
 
 ## Graph representation
 
