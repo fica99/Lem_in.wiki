@@ -4,8 +4,10 @@ Welcome to the Lem_in wiki!
 
 ## 1. [Architecture](Architecture)
 
-## 2. [Validation](Validation)
+## 2. [Subject](Subject)
 
-## 3. [Algorithm](Algorithm)
+## 3. [Validation](Validation)
 
-## 4. [Visualization](Visualization)
+## 4. [Algorithm](Algorithm)
+
+## 5. [Visualization](Visualization)
