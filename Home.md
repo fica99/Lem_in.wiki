@@ -6,8 +6,10 @@ Welcome to the Lem_in wiki!
 
 ## 2. [Subject](Subject)
 
-## 3. [Validation](Validation)
+## 3. [Options](Options)
 
-## 4. [Algorithm](Algorithm)
+## 4. [Validation](Validation)
 
-## 5. [Visualization](Visualization)
+## 5. [Algorithm](Algorithm)
+
+## 6. [Visualization](Visualization)
