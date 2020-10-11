@@ -71,17 +71,3 @@ Let us start over with a different collection of paths and send in 6 ants.
 First thing we do is send in __ant1__ to ****Path1****.
 
 So now I need to decide if I send __ant2__ to ****Path1**** or ****Path2****. `All I do is count the number of rooms in a path + the numbers of ants in the path`. `If the number of rooms in Path1 plus the number of ants already in Path1 is greater than the number of rooms/ants in path2, then I send the ant to the next path.`
-
-Struct for path:
-```
-typedef struct	s_path
-{
-	size_t  *nodes;
-	size_t  nb_ants;
-	size_t	nb_nodes;
-}		t_path;
-```
-where:
-* `nodes` - array of indexes nodes
-* `nb_ants` - number of ants on the path
-* `nb_nodes` - number of nodes in path
