@@ -38,4 +38,3 @@ At the root of the project is the main Makefile that assembles the entire projec
 Global source files and functions must hash prefix `lemin_`.
 Validation source files and functions must have prefix `val_`.
 Algorithm source files and functions must have prefix `al_`.
-Visualizer source files and functions must have prefix `vis_`.
