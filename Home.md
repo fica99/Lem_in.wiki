@@ -11,5 +11,3 @@ Welcome to the Lem_in wiki!
 ## 4. [Validation](Validation)
 
 ## 5. [Algorithm](Algorithm)
-
-## 6. [Visualization](Visualization)
